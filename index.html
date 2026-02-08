@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TDEE Calculator - Hitung Kebutuhan Kalori Harian</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Cover Screen -->
+  <div id="coverScreen">
+    <div class="cover-card">
+      <h1>TDEE Calculator</h1>
+      <h2>Pelajari Berapa Banyak Kalori yang Anda Bakar Setiap Hari</h2>
+      <p1>Gunakan kalkulator TDEE ini untuk mengetahui Total Pengeluaran Energi
+        Harian Anda, yaitu berapa banyak kalori Anda bakar per hari</p1>
+      <p></p>
+     <button id="startBtn">Mulai</button>
+    </div>
+  </div>
+
+  <!-- Main Calculator -->
+  <div class="container" id="inputContainer">
+    <div class="container-header">
+      <h1>Hitung TDEE Anda</h1>
+      <p>Masukkan data diri Anda untuk mengetahui kebutuhan kalori harian</p>
+    </div>
+
+    <div class="metrics-grid">
+      <!-- Gender -->
+      <div class="metric-field">
+        <label for="gender">Jenis Kelamin</label>
+        <select id="gender">
+          <option value="male">Laki-laki</option>
+          <option value="female">Perempuan</option>
+        </select>
+      </div>
+
+      <!-- Age -->
+      <div class="metric-field">
+        <label for="age">Usia (tahun)</label>
+        <input type="number" id="age" min="10" max="120" value="25" placeholder="Masukkan usia Anda">
+      </div>
+
+      <!-- Weight -->
+      <div class="metric-field">
+        <label for="weight">Berat (kg)</label>
+        <input type="number" id="weight" min="20" step="0.1" value="70" placeholder="Masukkan berat badan">
+      </div>
+
+      <!-- Height (for BMR calculation) -->
+      <div class="metric-field">
+        <label for="height">Tinggi (cm)</label>
+        <input type="number" id="height" min="100" step="0.1" value="175" placeholder="Masukkan tinggi badan">
+      </div>
+
+      <!-- Activity Level -->
+      <div class="metric-field">
+        <label for="activity">Level Aktivitas</label>
+        <select id="activity">
+          <option value="1.2">Sangat Ringan (jarang olahraga)</option>
+          <option value="1.375">Ringan (1-3x per minggu)</option>
+          <option value="1.55" selected>Sedang (3-5x per minggu)</option>
+          <option value="1.725">Aktif (6-7x per minggu)</option>
+          <option value="1.9">Sangat Aktif (latihan intens)</option>
+        </select>
+      </div>
+
+      <!-- Body Fat % -->
+      <div class="metric-field">
+        <label for="bodyFat">Body Fat % (Opsional)</label>
+        <input type="number" id="bodyFat" min="5" max="80" step="0.1" placeholder="Masukkan body fat %" title="Jika tidak tahu, biarkan kosong">
+      </div>
+    </div>
+
+    <!-- Calculate Button -->
+    <button class="calculate-btn" id="calcBtn">Hitung TDEE Saya</button>
+  </div>
+
+  <!-- Results Section -->
+  <div class="container" id="resultsContainer" style="display: none;">
+    <div class="results-header">
+      <h1>Hasil Perhitungan TDEE Anda</h1>
+      <button class="back-btn" id="backBtn">← Kembali ke Form</button>
+    </div>
+    <div id="resultsContent"></div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
